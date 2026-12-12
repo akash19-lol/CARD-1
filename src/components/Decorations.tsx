@@ -238,7 +238,7 @@ export function Monogram() {
   return (
     <motion.div
       className="monogram relative mx-auto"
-      style={{ width: 196, height: 180 }}
+      style={{ width: 170, height: 154 }}
       variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05 } } }}
       aria-label={`${weddingConfig.groomInitial} & ${weddingConfig.brideInitial} monogram`}
       role="img"

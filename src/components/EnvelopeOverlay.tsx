@@ -120,7 +120,7 @@ export function EnvelopeOverlay({
         />
       </motion.div>
 
-      {/* Center Seal + Frosted Glass Badges */}
+      {/* Center Wax Seal aligned to envelope bow */}
       <div style={doorImageStyle("50%")} className="pointer-events-none">
         <motion.div
           className="absolute"
@@ -159,52 +159,58 @@ export function EnvelopeOverlay({
             />
           </div>
         </motion.div>
+      </div>
 
-        <AnimatePresence>
-          {!opening && (
-            <motion.div
-              key="ui"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, transition: { duration: 0.5 } }}
-              transition={{ duration: 1.2, delay: 0.25 }}
-            >
-              <div className="glass-pill absolute inset-x-[12%] top-[6%] flex flex-col items-center rounded-2xl px-5 py-3 text-center">
+      {/* Overlap-proof Flex Column Overlay for Any Phone Screen */}
+      <AnimatePresence>
+        {!opening && (
+          <motion.div
+            key="ui"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.45 } }}
+            transition={{ duration: 1.0, delay: 0.2 }}
+            className="pointer-events-none relative z-10 flex h-full w-full flex-col items-center justify-between px-5 pt-[max(18px,env(safe-area-inset-top))] pb-[max(20px,env(safe-area-inset-bottom))]"
+          >
+            {/* Top Frosted Header (kept compact above the seal) */}
+            <div className="flex w-full flex-col items-center gap-2">
+              <div className="glass-pill flex flex-col items-center rounded-full px-5 py-1.5 text-center">
                 {guest && (
-                  <p className="font-script gold text-[34px] leading-tight">
+                  <p className="font-script gold text-[28px] leading-tight">
                     {guest}
                   </p>
                 )}
-                <p className="font-display text-[15px] italic tracking-wide text-ink">
+                <p className="font-display text-[13.5px] italic tracking-wide text-ink">
                   {family
                     ? "You & your family are cordially invited"
                     : "You are cordially invited"}
                 </p>
               </div>
 
-              <div className="glass-card absolute inset-x-[10%] top-[20%] flex flex-col items-center px-5 py-4 text-center">
+              <div className="glass-card flex w-full max-w-[340px] flex-col items-center px-5 py-3 text-center">
                 <p className="label text-[10px] text-deco">
                   {weddingConfig.occasionLong}
                 </p>
-                <p className="font-script gold shimmer mt-0.5 whitespace-nowrap text-[42px] leading-[1.15]">
+                <p className="font-script gold shimmer mt-0.5 whitespace-nowrap text-[38px] leading-[1.1]">
                   {weddingConfig.groomShortName}{" "}
-                  <span className="font-display text-[24px] italic">&amp;</span>{" "}
+                  <span className="font-display text-[22px] italic">&amp;</span>{" "}
                   {weddingConfig.brideShortName}
                 </p>
-                <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-ink-soft">
+                <p className="mt-0.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-ink-soft">
                   {weddingConfig.countdownDateLabel}
                 </p>
               </div>
+            </div>
 
-              <div className="glass-pill absolute inset-x-[22%] top-[81%] flex justify-center rounded-full px-5 py-3">
-                <p className="hint text-[12px] font-bold uppercase tracking-[0.26em] text-deco">
-                  Tap to open
-                </p>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+            {/* Bottom Tap Pill */}
+            <div className="glass-pill rounded-full px-7 py-2.5">
+              <p className="hint text-[11.5px] font-bold uppercase tracking-[0.26em] text-deco">
+                Tap to open
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

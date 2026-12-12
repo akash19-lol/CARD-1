@@ -57,7 +57,7 @@ export function FrameSection({
       data-section="true"
       aria-label={label}
       className={`frame-section ${
-        frame === "couple" ? "pt-12 pb-[64cqw] px-5" : "py-14 px-5"
+        frame === "couple" ? "frame-section-couple" : "py-14 px-5"
       }`}
     >
       {frame === "couple" ? (
