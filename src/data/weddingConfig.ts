@@ -52,11 +52,11 @@ export const weddingConfig = {
   hashtag: "#SIDDIQWEDSARIBA",
 
   // Primary countdown & scratch-to-reveal target
-  countdownTargetISO: "2027-01-02T20:00:00+05:30",
+  countdownTargetISO: "2027-01-02T19:00:00+05:30",
   scratchRevealEvent: "Dawat-e-Walima",
   scratchRevealTitle: "Dawat-e-Walima",
   countdownDateLabel: "Saturday, 02nd January 2027",
-  countdownTimeLabel: "08:00 PM",
+  countdownTimeLabel: "07:00 PM",
 
   // Sacred Islamic Verses
   openingVerse: {
@@ -143,8 +143,8 @@ export const weddingConfig = {
       urdu: "دعوتِ ولیمہ",
       day: "Saturday",
       date: "02nd January 2027",
-      time: "08:00 PM",
-      startISO: "2027-01-02T20:00:00+05:30",
+      time: "07:00 PM",
+      startISO: "2027-01-02T19:00:00+05:30",
       durationHours: 4,
       place: "The Crystal Palace Convention Centre",
       address: "Thanisandra Main Road, Bengaluru",
