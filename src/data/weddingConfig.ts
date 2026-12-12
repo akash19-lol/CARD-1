@@ -34,15 +34,15 @@ export interface HostCard {
 
 export const weddingConfig = {
   // Couple details
-  groomName: "Siddiq",
+  groomName: "Mohammed Siddiq",
   groomShortName: "Siddiq",
   groomInitial: "S",
-  groomParents: "S/o Syed Family",
+  groomParents: "S/o Fasiya Firdose",
 
-  brideName: "Ariba",
+  brideName: "Ariba Fatma",
   brideShortName: "Ariba",
   brideInitial: "A",
-  brideParents: "D/o Lari Family",
+  brideParents: "D/o Kaneez Fatima",
 
   // Occasion & Headline
   occasion: "Nikah",
@@ -158,15 +158,15 @@ export const weddingConfig = {
   hosts: [
     {
       familyLabel: "Groom's Family",
-      name: "Siddiq",
-      parents: "Syed Family",
+      name: "Mohammed Siddiq",
+      parents: "S/o Fasiya Firdose",
       phone: "+919876543210",
       phoneDisplay: "+91 98765 43210",
     },
     {
       familyLabel: "Bride's Family",
-      name: "Ariba",
-      parents: "Lari Family",
+      name: "Ariba Fatma",
+      parents: "D/o Kaneez Fatima",
       phone: "+919876543211",
       phoneDisplay: "+91 98765 43211",
     },

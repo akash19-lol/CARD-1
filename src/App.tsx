@@ -183,7 +183,7 @@ export default function App() {
                 </p>
 
                 <div className="mt-3">
-                  <p className="font-script gold shimmer text-[42px] leading-[1.1]">
+                  <p className="font-script gold shimmer text-[38px] leading-[1.15]">
                     {weddingConfig.groomName}
                   </p>
                   <p className="whitespace-pre-line text-[12.5px] font-medium text-ink-soft">
@@ -196,7 +196,7 @@ export default function App() {
                 </div>
 
                 <div>
-                  <p className="font-script gold shimmer text-[42px] leading-[1.1]">
+                  <p className="font-script gold shimmer text-[38px] leading-[1.15]">
                     {weddingConfig.brideName}
                   </p>
                   <p className="whitespace-pre-line text-[12.5px] font-medium text-ink-soft">
