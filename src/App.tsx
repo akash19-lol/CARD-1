@@ -2,14 +2,13 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { weddingConfig } from "./data/weddingConfig";
 import { weddingAudio } from "./utils/audio";
-import { getWhatsAppRsvpUrl, sanitizeGuestName } from "./utils/calendar";
+import { sanitizeGuestName } from "./utils/calendar";
 import {
   CalendarIcon,
   Flourish,
   GoldDustCanvas,
   Monogram,
   PetalOverlay,
-  PhoneIcon,
   RevealBlock,
   RingsIcon,
   SacredText,
@@ -19,18 +18,11 @@ import { FrameSection, OpenedContext, PaperSection } from "./components/SectionW
 import { ScratchCard } from "./components/ScratchCard";
 import { Countdown } from "./components/Countdown";
 import { CalendarMenu, EventsTimeline } from "./components/EventsSection";
-import { VenuesSection } from "./components/VenuesSection";
-import { MobileGlassDock, Toast } from "./components/FloatingUI";
+import { MobileGlassDock } from "./components/FloatingUI";
 
 const enabledEvents = weddingConfig.events.filter((e) => e.enabled);
 const scratchEvent = weddingConfig.events.find(
   (e) => e.title === weddingConfig.scratchRevealEvent
-);
-const venueEvents = enabledEvents.filter((e) => Boolean(e.mapEmbed));
-
-const uniqueVenues = venueEvents.filter(
-  (ev, idx, arr) =>
-    arr.findIndex((other) => other.place === ev.place) === idx
 );
 
 const sectionIds = [
@@ -41,11 +33,6 @@ const sectionIds = [
   "countdown",
   "dear",
   "events",
-  ...(uniqueVenues.length ? ["venues"] : []),
-  "blessing",
-  "blessings",
-  "hosts",
-  "rsvp",
   "footer",
 ];
 
@@ -86,7 +73,6 @@ export default function App() {
     "closed"
   );
   const [playing, setPlaying] = useState(false);
-  const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -110,36 +96,6 @@ export default function App() {
     } else {
       weddingAudio.play().then((ok) => setPlaying(ok));
     }
-  };
-
-  const handleShare = async () => {
-    const shareData = {
-      title: `${weddingConfig.groomShortName} weds ${weddingConfig.brideShortName} | ${weddingConfig.occasionLong} Invitation`,
-      text: "With the blessings of Allah, you are cordially invited. Tap to open your invitation!",
-      url: weddingConfig.siteUrl || window.location.href,
-    };
-
-    if (navigator.share) {
-      try {
-        await navigator.share(shareData);
-        return;
-      } catch (err) {
-        if ((err as Error)?.name === "AbortError") return;
-      }
-    }
-
-    try {
-      await navigator.clipboard.writeText(shareData.url);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = shareData.url;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-    }
-    setToastMsg("Link copied");
-    window.setTimeout(() => setToastMsg(null), 2200);
   };
 
   return (
@@ -359,162 +315,7 @@ export default function App() {
             <EventsTimeline events={enabledEvents} />
           </PaperSection>
 
-          {/* 8. Venues & QR Code */}
-          {uniqueVenues.length > 0 && (
-            <PaperSection id="venues" label="Venues">
-              <SectionHeader label="Where to find us" title="Venues" />
-              <VenuesSection venues={uniqueVenues} />
-            </PaperSection>
-          )}
-
-          {/* 9. Qur'an Ar-Rum Blessing */}
-          <FrameSection id="blessing" frame="couple" label="Blessing">
-            <RevealBlock className="w-full">
-              <div className="glass-card px-5 py-6">
-                <SacredText
-                  text={weddingConfig.closingVerse.arabic}
-                  lang="ar"
-                  className="arabic text-[23px] leading-[1.8]"
-                />
-                <Flourish width={125} className="mx-auto my-2.5" />
-                <p className="font-display text-[15.5px] italic leading-snug text-ink">
-                  {weddingConfig.closingVerse.translation}
-                </p>
-                <p className="label mt-3 text-[10.5px] text-deco">
-                  {weddingConfig.closingVerse.reference}
-                </p>
-              </div>
-            </RevealBlock>
-          </FrameSection>
-
-          {/* 10. Blessings */}
-          <PaperSection id="blessings" label="Blessings">
-            <SectionHeader label="With Love" title="Blessings" />
-            <RevealBlock>
-              <p className="font-display mb-5 max-w-[19rem] text-[16px] italic leading-snug text-ink-soft">
-                {weddingConfig.blessingsIntro}
-              </p>
-            </RevealBlock>
-            <div className="flex w-full flex-col gap-4">
-              {weddingConfig.blessings.map((b, idx) => (
-                <RevealBlock key={b.title}>
-                  <article className="glass-card px-5 pb-5 pt-5">
-                    <span
-                      className="mx-auto flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[rgba(247,220,159,0.35)]"
-                      style={{
-                        background:
-                          "linear-gradient(135deg, rgba(247,220,159,0.22), rgba(216,164,92,0.12))",
-                      }}
-                      aria-hidden="true"
-                    >
-                      {idx === 0 ? (
-                        <svg
-                          width="20"
-                          height="20"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="#F7DC9F"
-                          strokeWidth="1.7"
-                        >
-                          <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
-                        </svg>
-                      ) : (
-                        <svg
-                          width="20"
-                          height="20"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="#F7DC9F"
-                          strokeWidth="1.6"
-                          strokeLinejoin="round"
-                        >
-                          <path d="M11 20V11.5L8.5 5.8a1.2 1.2 0 0 0-2.2.9l1.2 4.3-2.3 4.4L8 20zM13 20v-8.5l2.5-5.7a1.2 1.2 0 0 1 2.2.9l-1.2 4.3 2.3 4.4L16 20z" />
-                        </svg>
-                      )}
-                    </span>
-                    <h3 className="font-display mt-3 text-[21px] font-semibold text-ink">
-                      {b.title}
-                    </h3>
-                    <p className="mt-1 text-[14px] leading-relaxed text-ink-soft">
-                      {b.text}
-                    </p>
-                  </article>
-                </RevealBlock>
-              ))}
-            </div>
-          </PaperSection>
-
-          {/* 11. Hosts & Contact */}
-          <PaperSection id="hosts" label="Hosts and contact">
-            <SectionHeader label="Get in touch" title="Hosts & Contact" />
-            <div className="flex w-full flex-col gap-4">
-              {weddingConfig.hosts.map((host) => (
-                <RevealBlock key={host.familyLabel}>
-                  <article className="glass-card px-5 pb-5 pt-5">
-                    <p className="label text-[10.5px] text-deco">
-                      {host.familyLabel}
-                    </p>
-                    <p className="font-script gold shimmer mt-1 whitespace-pre-line text-[38px] leading-[1.1]">
-                      {host.name}
-                    </p>
-                    <p className="mt-1 whitespace-pre-line text-[13.5px] font-medium text-ink-soft">
-                      {host.parents}
-                    </p>
-                    <a
-                      className="btn mt-4 w-full"
-                      href={`tel:${host.phone}`}
-                    >
-                      <PhoneIcon /> {host.phoneDisplay}
-                    </a>
-                  </article>
-                </RevealBlock>
-              ))}
-            </div>
-          </PaperSection>
-
-          {/* 12. RSVP */}
-          <FrameSection id="rsvp" frame="plain" label="RSVP">
-            <RevealBlock className="w-full">
-              <div className="glass-card px-5 py-6">
-                <span className="glass-pill inline-block rounded-full px-3.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.2em] text-deco">
-                  RSVP
-                </span>
-                <h2 className="font-script gold shimmer mt-2 text-[42px] leading-[1.15]">
-                  Send Your Duas
-                </h2>
-                <Flourish width={125} className="mx-auto mt-1" />
-                <p className="font-display mt-3 text-[15.5px] italic leading-snug text-ink-soft">
-                  Let us know you&apos;ll be joining us, and keep us in your
-                  prayers.
-                </p>
-                <div className="mt-5 flex w-full flex-col gap-3">
-                  <a
-                    className="btn btn-primary w-full"
-                    href={getWhatsAppRsvpUrl(guest, family)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Send Your Duas &amp; RSVP
-                  </a>
-                  <a
-                    className="btn w-full"
-                    href={`tel:${weddingConfig.primaryContactNumber}`}
-                  >
-                    <PhoneIcon /> Call Us
-                  </a>
-                  <button
-                    type="button"
-                    className="btn w-full"
-                    onClick={handleShare}
-                  >
-                    Share Invitation
-                  </button>
-                </div>
-              </div>
-            </RevealBlock>
-          </FrameSection>
-
-          {/* 13. Footer */}
+          {/* 8. Footer */}
           <PaperSection id="footer" label="Thank you">
             <div className="glass-card flex w-full flex-col items-center px-5 py-8">
               <Monogram />
@@ -577,7 +378,6 @@ export default function App() {
           onToggleMusic={handleToggleMusic}
         />
       )}
-      <Toast message={toastMsg} />
 
       <AnimatePresence>
         {doorState !== "open" && (

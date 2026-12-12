@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 
 const DOCK_ITEMS = [
-  { id: "invitation", label: "Invite", matchIds: ["verse", "qubool", "invitation", "scratch", "countdown", "dear"] },
+  { id: "invitation", label: "Invite", matchIds: ["verse", "qubool", "invitation"] },
+  { id: "scratch", label: "Date", matchIds: ["scratch", "countdown", "dear"] },
   { id: "events", label: "Events", matchIds: ["events"] },
-  { id: "venues", label: "Venues", matchIds: ["venues", "blessing", "blessings"] },
-  { id: "rsvp", label: "RSVP", matchIds: ["hosts", "rsvp", "footer"] },
+  { id: "footer", label: "Regards", matchIds: ["footer"] },
 ];
 
 export function MobileGlassDock({
@@ -110,27 +110,6 @@ export function MobileGlassDock({
           </button>
         )}
       </motion.nav>
-    </div>
-  );
-}
-
-export function Toast({ message }: { message: string | null }) {
-  return (
-    <div className="pointer-events-none fixed inset-y-0 left-1/2 z-40 w-full max-w-[430px] -translate-x-1/2">
-      <AnimatePresence>
-        {message && (
-          <motion.div
-            role="status"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            className="glass-pill absolute bottom-24 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-5 py-2.5 text-[14px] font-semibold text-ink"
-            style={{ background: "rgba(6, 28, 21, 0.92)" }}
-          >
-            {message}
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

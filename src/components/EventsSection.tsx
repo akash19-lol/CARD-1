@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { WeddingEvent } from "../data/weddingConfig";
-import { downloadICS, getGoogleCalendarUrl, getMapsUrl } from "../utils/calendar";
+import { downloadICS, getGoogleCalendarUrl } from "../utils/calendar";
 import { CalendarIcon, PinIcon, RevealBlock } from "./Decorations";
 
 export function CalendarMenu({
@@ -82,7 +82,6 @@ export function EventsTimeline({ events }: { events: WeddingEvent[] }) {
   return (
     <div className="flex w-full flex-col gap-5">
       {events.map((ev) => {
-        const mapsUrl = getMapsUrl(ev);
         const schedule = (ev.schedule ?? []).filter((s) => s.time);
         return (
           <RevealBlock key={ev.title} className="w-full">
@@ -151,27 +150,13 @@ export function EventsTimeline({ events }: { events: WeddingEvent[] }) {
                 </div>
               )}
 
-              <div className="mt-4 grid w-full grid-cols-2 gap-2.5">
-                {mapsUrl ? (
-                  <a
-                    className="btn btn-caps w-full px-2"
-                    href={mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <PinIcon /> Maps
-                  </a>
-                ) : (
-                  <div className="hidden" />
-                )}
-                <div className={mapsUrl ? "w-full" : "col-span-2 w-full"}>
-                  <CalendarMenu
-                    ev={ev}
-                    label="Save Date"
-                    className="btn btn-primary btn-caps w-full px-2"
-                    icon={<CalendarIcon />}
-                  />
-                </div>
+              <div className="mt-4 w-full">
+                <CalendarMenu
+                  ev={ev}
+                  label="Save Date"
+                  className="btn btn-primary btn-caps w-full px-3"
+                  icon={<CalendarIcon />}
+                />
               </div>
             </article>
           </RevealBlock>
