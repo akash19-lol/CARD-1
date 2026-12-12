@@ -33,6 +33,11 @@ function useInViewOnce(
   return visible;
 }
 
+const PLAIN_FRAME_BG: React.CSSProperties = {
+  background:
+    'url("/images/frame-top.webp") center top / 100% auto no-repeat, url("/images/frame-bottom.webp") center bottom / 100% auto no-repeat, url("/images/frame-band.webp") center calc(100cqw * 380 / 941) / 100% auto repeat-y',
+};
+
 export function FrameSection({
   id,
   frame,
@@ -57,7 +62,7 @@ export function FrameSection({
       data-section="true"
       aria-label={label}
       className={`frame-section ${
-        frame === "couple" ? "frame-section-couple" : "py-14 px-5"
+        frame === "couple" ? "frame-section-couple" : "py-24 px-8"
       }`}
     >
       {frame === "couple" ? (
@@ -70,7 +75,14 @@ export function FrameSection({
           }}
         />
       ) : (
-        <IslamicStarWatermark />
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={PLAIN_FRAME_BG}
+          />
+          <IslamicStarWatermark />
+        </>
       )}
       {overlay}
       <motion.div
@@ -106,6 +118,11 @@ export function PaperSection({
       aria-label={label}
       className="paper-section"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={PLAIN_FRAME_BG}
+      />
       <IslamicStarWatermark />
       <motion.div
         className="relative z-10 flex flex-col items-center text-center"

@@ -139,7 +139,7 @@ export function EventsTimeline({ events }: { events: WeddingEvent[] }) {
                         </span>
                         <span
                           aria-hidden="true"
-                          className="flex-1 translate-y-[-3px] border-b border-dotted border-[rgba(247,220,159,0.3)]"
+                          className="flex-1 translate-y-[-3px] border-b border-dotted border-[rgba(184,139,74,0.48)]"
                         />
                         <span className="text-right text-[13px] font-medium text-ink-soft">
                           {item.time}

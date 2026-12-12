@@ -50,10 +50,10 @@ body.locked {
   @media (min-width: 640px) {
     .backdrop {
       z-index: 0;
+      filter: blur(22px) saturate(0.95);
       background:
-        radial-gradient(circle at 22% 20%, rgba(216, 178, 118, 0.22), transparent 50%),
-        radial-gradient(circle at 80% 78%, rgba(226, 208, 184, 0.45), transparent 52%),
-        linear-gradient(145deg, #f9f6f1, #efe6da 50%, #faf7f2);
+        radial-gradient(rgba(255, 255, 255, 0.45), rgba(245, 239, 230, 0.85)),
+        url("/images/frame-plain.webp") 50% / cover;
       display: block;
       position: fixed;
       inset: -40px;
@@ -140,7 +140,7 @@ body.locked {
 
   .paper-section {
     min-height: auto;
-    padding: 48px 18px 52px;
+    padding: 96px 32px 104px;
     position: relative;
     overflow: hidden;
   }
