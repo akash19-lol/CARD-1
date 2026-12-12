@@ -35,7 +35,7 @@ const uniqueVenues = venueEvents.filter(
 
 const sectionIds = [
   "verse",
-  "saatphere",
+  "qubool",
   "invitation",
   ...(scratchEvent ? ["scratch"] : []),
   "countdown",
@@ -115,7 +115,7 @@ export default function App() {
   const handleShare = async () => {
     const shareData = {
       title: `${weddingConfig.groomShortName} weds ${weddingConfig.brideShortName} | ${weddingConfig.occasionLong} Invitation`,
-      text: "With the divine blessings of Lord Ganesha and our elders, you are cordially invited. Tap to open your invitation!",
+      text: "With the blessings of Allah, you are cordially invited. Tap to open your invitation!",
       url: weddingConfig.siteUrl || window.location.href,
     };
 
@@ -152,16 +152,17 @@ export default function App() {
           <div className="ambient-orb-2" aria-hidden="true" />
           <div className="ambient-orb-3" aria-hidden="true" />
 
-          {/* 1. Opening Vedic Verse */}
+          {/* 1. Opening Qur'an Verse */}
           <FrameSection id="verse" frame="couple" label="The verse">
             <RevealBlock className="w-full">
               <div className="glass-card px-5 py-6">
                 <SacredText
-                  text={weddingConfig.openingVerse.sanskrit}
-                  className="sanskrit text-[25px]"
+                  text={weddingConfig.openingVerse.arabic}
+                  lang="ar"
+                  className="arabic text-[32px]"
                 />
                 <Flourish width={130} className="mx-auto my-2.5" />
-                <p className="font-display text-[17px] italic leading-snug text-ink">
+                <p className="font-display text-[18px] italic leading-snug text-ink">
                   {weddingConfig.openingVerse.translation}
                 </p>
                 <p className="label mt-3 text-[10.5px] text-deco">
@@ -171,11 +172,11 @@ export default function App() {
             </RevealBlock>
           </FrameSection>
 
-          {/* 2. Monogram & Saat Phere */}
+          {/* 2. S & A Monogram & Qubool Hai */}
           <FrameSection
-            id="saatphere"
+            id="qubool"
             frame="couple"
-            label="Saat Phere"
+            label="Qubool Hai"
             overlay={<PetalOverlay />}
           >
             <RevealBlock className="w-full">
@@ -185,9 +186,9 @@ export default function App() {
                   {weddingConfig.vowSection.leadIn}
                 </p>
                 <SacredText
-                  text={weddingConfig.vowSection.hindi}
-                  lang="hi"
-                  className="hindi -mt-1 text-[38px]"
+                  text={weddingConfig.vowSection.urdu}
+                  lang="ur"
+                  className="urdu -mt-1 text-[38px]"
                 />
                 <p className="label -mt-1 text-[11px] text-deco">
                   {weddingConfig.vowSection.label}
@@ -196,7 +197,7 @@ export default function App() {
             </RevealBlock>
           </FrameSection>
 
-          {/* 3. Formal Invitation */}
+          {/* 3. Formal Bismillah Invitation */}
           <FrameSection
             id="invitation"
             frame="plain"
@@ -206,11 +207,12 @@ export default function App() {
             <RevealBlock className="w-full">
               <div className="glass-card px-5 py-6">
                 <SacredText
-                  text={weddingConfig.ganeshInvocation.sanskrit}
-                  className="sanskrit text-[22px] leading-[1.55]"
+                  text={weddingConfig.bismillah.arabic}
+                  lang="ar"
+                  className="arabic text-[24px] leading-[1.6]"
                 />
                 <p className="font-display text-[13.5px] italic text-ink-soft">
-                  {weddingConfig.ganeshInvocation.translation}
+                  {weddingConfig.bismillah.translation}
                 </p>
                 <p className="mt-3 whitespace-pre-line text-[16px] font-bold leading-snug text-deco">
                   {weddingConfig.inviters}
@@ -285,7 +287,8 @@ export default function App() {
               <div className="glass-card px-4 py-6">
                 <SacredText
                   text={weddingConfig.countdownBlessing}
-                  className="sanskrit text-[28px]"
+                  lang="ar"
+                  className="arabic text-[30px]"
                 />
                 <p className="font-script gold shimmer mt-0.5 text-[36px] leading-[1.2]">
                   Counting the days
@@ -340,7 +343,7 @@ export default function App() {
                   height="21"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#290912"
+                  stroke="#072219"
                   strokeWidth="1.7"
                 >
                   <rect x="3" y="5.5" width="18" height="13" rx="2" />
@@ -356,7 +359,7 @@ export default function App() {
             <EventsTimeline events={enabledEvents} />
           </PaperSection>
 
-          {/* 8. Venues & QR Code (No API key required) */}
+          {/* 8. Venues & QR Code */}
           {uniqueVenues.length > 0 && (
             <PaperSection id="venues" label="Venues">
               <SectionHeader label="Where to find us" title="Venues" />
@@ -364,13 +367,14 @@ export default function App() {
             </PaperSection>
           )}
 
-          {/* 9. Saptapadi Sacred Blessing */}
+          {/* 9. Qur'an Ar-Rum Blessing */}
           <FrameSection id="blessing" frame="couple" label="Blessing">
             <RevealBlock className="w-full">
               <div className="glass-card px-5 py-6">
                 <SacredText
-                  text={weddingConfig.closingVerse.sanskrit}
-                  className="sanskrit text-[21px] leading-[1.7]"
+                  text={weddingConfig.closingVerse.arabic}
+                  lang="ar"
+                  className="arabic text-[23px] leading-[1.8]"
                 />
                 <Flourish width={125} className="mx-auto my-2.5" />
                 <p className="font-display text-[15.5px] italic leading-snug text-ink">
@@ -476,12 +480,12 @@ export default function App() {
                   RSVP
                 </span>
                 <h2 className="font-script gold shimmer mt-2 text-[42px] leading-[1.15]">
-                  Send Your Blessings
+                  Send Your Duas
                 </h2>
                 <Flourish width={125} className="mx-auto mt-1" />
                 <p className="font-display mt-3 text-[15.5px] italic leading-snug text-ink-soft">
-                  Let us know you&apos;ll be joining us, and shower us with your
-                  warm wishes.
+                  Let us know you&apos;ll be joining us, and keep us in your
+                  prayers.
                 </p>
                 <div className="mt-5 flex w-full flex-col gap-3">
                   <a
@@ -490,7 +494,7 @@ export default function App() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Send Blessings &amp; RSVP
+                    Send Your Duas &amp; RSVP
                   </a>
                   <a
                     className="btn w-full"
@@ -529,8 +533,9 @@ export default function App() {
                 <Flourish width={150} className="mx-auto my-3.5" />
               </RevealBlock>
               <SacredText
-                text={weddingConfig.footerBlessing.sanskrit}
-                className="sanskrit text-[20px] leading-[1.65]"
+                text={weddingConfig.footerBlessing.arabic}
+                lang="ar"
+                className="arabic text-[23px] leading-[1.8]"
               />
               <RevealBlock>
                 <p className="font-display mt-1 text-[14.5px] italic leading-snug text-ink-soft">

@@ -44,16 +44,17 @@ export function RevealBlock({
 export function SacredText({
   text,
   className,
-  lang = "sa",
+  lang = "ar",
 }: {
   text: string;
   className?: string;
-  lang?: string;
+  lang?: "ar" | "ur";
 }) {
   const [shimmer, setShimmer] = useState(false);
   return (
     <motion.p
       variants={sacredRevealVariants}
+      dir="rtl"
       lang={lang}
       className={className}
       onAnimationComplete={(def) => {
@@ -124,7 +125,7 @@ export function RingsIcon({ size = 56 }: { size?: number }) {
       <circle cx="44" cy="44" r="19" stroke="url(#ring-champagne)" strokeWidth="2.6" />
       <path
         d="M59.56 54.9 A19 19 0 0 1 50.5 61.85"
-        stroke="#2E0B16"
+        stroke="#0A2B20"
         strokeWidth="5"
       />
       <path
@@ -143,26 +144,24 @@ export function RingsIcon({ size = 56 }: { size?: number }) {
   );
 }
 
-export function MandalaWatermark() {
+// Islamic 8-pointed Rub el Hizb geometric watermark
+export function IslamicStarWatermark() {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 200 200"
-      className="pointer-events-none absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 opacity-[0.07]"
+      className="pointer-events-none absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 opacity-[0.08]"
       fill="none"
       stroke="#F7DC9F"
-      strokeWidth="0.6"
+      strokeWidth="0.65"
     >
       <circle cx="100" cy="100" r="92" strokeDasharray="3 3" />
-      <circle cx="100" cy="100" r="76" />
-      <circle cx="100" cy="100" r="56" strokeDasharray="2 4" />
-      <circle cx="100" cy="100" r="34" />
-      {Array.from({ length: 12 }, (_, idx) => (
-        <g key={idx} transform={`rotate(${idx * 30} 100 100)`}>
-          <path d="M100 8 C110 28 110 42 100 56 C90 42 90 28 100 8 Z" />
-          <path d="M100 66 C106 76 106 86 100 94 C94 86 94 76 100 66 Z" />
-        </g>
-      ))}
+      <circle cx="100" cy="100" r="78" />
+      <rect x="44" y="44" width="112" height="112" />
+      <rect x="44" y="44" width="112" height="112" transform="rotate(45 100 100)" />
+      <rect x="60" y="60" width="80" height="80" strokeDasharray="2 3" />
+      <rect x="60" y="60" width="80" height="80" transform="rotate(45 100 100)" strokeDasharray="2 3" />
+      <circle cx="100" cy="100" r="24" />
     </svg>
   );
 }
@@ -256,12 +255,13 @@ export function Monogram() {
         <ChampagneGoldDefs id="mono-champagne" />
         <g>{wreathHalf}</g>
         <g transform="translate(240 0) scale(-1 1)">{wreathHalf}</g>
+        {/* Crescent & star crest at top center */}
         <motion.path
           variants={leafVar(11)}
-          d="M120 26 C 123 32, 123 39, 120 43 C 117 39, 117 32, 120 26 Z M120 43 C 114 40, 110 34, 112 29 C 115 33, 118 38, 120 43 Z M120 43 C 126 40, 130 34, 128 29 C 125 33, 122 38, 120 43 Z"
-          fill="rgba(247,220,159,0.28)"
+          d="M122 25 A8 8 0 1 0 122 41 A6.2 6.2 0 1 1 122 25 Z"
+          fill="rgba(247,220,159,0.55)"
           stroke="url(#mono-champagne)"
-          strokeWidth="0.9"
+          strokeWidth="0.7"
         />
         <motion.circle
           variants={leafVar(11)}
@@ -330,9 +330,9 @@ export function PetalOverlay() {
             <svg width={p.size} height={p.size * 1.25} viewBox="0 0 20 25">
               <defs>
                 <radialGradient id={`pg${idx}`} cx="35%" cy="30%" r="80%">
-                  <stop offset="0%" stopColor="#FFF5E6" />
-                  <stop offset="65%" stopColor="#F5C396" />
-                  <stop offset="100%" stopColor="#C97E63" />
+                  <stop offset="0%" stopColor="#FFFDF7" />
+                  <stop offset="70%" stopColor="#F3E6CC" />
+                  <stop offset="100%" stopColor="#D6B884" />
                 </radialGradient>
               </defs>
               <path

@@ -60,7 +60,7 @@ export function EnvelopeOverlay({
       className="fixed inset-y-0 left-1/2 z-50 w-full max-w-[430px] -translate-x-1/2 cursor-pointer select-none overflow-hidden outline-none"
       style={{
         containerType: "size",
-        background: "linear-gradient(180deg, #270913 0%, #19050c 100%)",
+        background: "linear-gradient(180deg, #072219 0%, #03120d 100%)",
       }}
     >
       {/* Golden inner light bloom */}
@@ -90,7 +90,7 @@ export function EnvelopeOverlay({
           className="absolute inset-y-0 right-0 w-10"
           style={{
             background:
-              "linear-gradient(90deg, rgba(10,2,4,0), rgba(10,2,4,0.45))",
+              "linear-gradient(90deg, rgba(2,10,7,0), rgba(2,10,7,0.45))",
           }}
           initial={{ opacity: 0 }}
           animate={{ opacity: opening ? 1 : 0 }}
@@ -112,7 +112,7 @@ export function EnvelopeOverlay({
           className="absolute inset-y-0 left-0 w-10"
           style={{
             background:
-              "linear-gradient(270deg, rgba(10,2,4,0), rgba(10,2,4,0.45))",
+              "linear-gradient(270deg, rgba(2,10,7,0), rgba(2,10,7,0.45))",
           }}
           initial={{ opacity: 0 }}
           animate={{ opacity: opening ? 1 : 0 }}
@@ -120,7 +120,7 @@ export function EnvelopeOverlay({
         />
       </motion.div>
 
-      {/* Center Seal + Dark-Glass Badges */}
+      {/* Center Seal + Frosted Glass Badges */}
       <div style={doorImageStyle("50%")} className="pointer-events-none">
         <motion.div
           className="absolute"
@@ -138,12 +138,7 @@ export function EnvelopeOverlay({
             ease: "easeInOut",
           }}
         >
-          {!opening && (
-            <div
-              className="seal-glow"
-              style={{ inset: "3%" }}
-            />
-          )}
+          {!opening && <div className="seal-glow" style={{ inset: "3%" }} />}
           <img
             src="/images/seal.webp"
             alt=""
@@ -174,7 +169,6 @@ export function EnvelopeOverlay({
               exit={{ opacity: 0, transition: { duration: 0.5 } }}
               transition={{ duration: 1.2, delay: 0.25 }}
             >
-              {/* Top Guest Glass Pill */}
               <div className="glass-pill absolute inset-x-[12%] top-[6%] flex flex-col items-center rounded-2xl px-5 py-3 text-center">
                 {guest && (
                   <p className="font-script gold text-[34px] leading-tight">
@@ -188,9 +182,10 @@ export function EnvelopeOverlay({
                 </p>
               </div>
 
-              {/* Couple Name Glass Banner */}
               <div className="glass-card absolute inset-x-[10%] top-[20%] flex flex-col items-center px-5 py-4 text-center">
-                <p className="label text-[10px] text-deco">Shubh Vivah</p>
+                <p className="label text-[10px] text-deco">
+                  {weddingConfig.occasionLong}
+                </p>
                 <p className="font-script gold shimmer mt-0.5 whitespace-nowrap text-[42px] leading-[1.15]">
                   {weddingConfig.groomShortName}{" "}
                   <span className="font-display text-[24px] italic">&amp;</span>{" "}
@@ -201,7 +196,6 @@ export function EnvelopeOverlay({
                 </p>
               </div>
 
-              {/* Bottom Tap Pill */}
               <div className="glass-pill absolute inset-x-[22%] top-[81%] flex justify-center rounded-full px-5 py-3">
                 <p className="hint text-[12px] font-bold uppercase tracking-[0.26em] text-deco">
                   Tap to open

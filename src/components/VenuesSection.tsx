@@ -22,7 +22,7 @@ export function VenuesSection({ venues }: { venues: WeddingEvent[] }) {
           type: "svg",
           margin: 0,
           width: 124,
-          color: { dark: "#290912", light: "#FFF8F0" },
+          color: { dark: "#072219", light: "#F7FBF8" },
         });
         return [v.title, svg] as const;
       })
@@ -62,7 +62,7 @@ export function VenuesSection({ venues }: { venues: WeddingEvent[] }) {
                 aria-selected={idx === active}
                 onClick={() => setActive(idx)}
                 className="relative min-h-[44px] flex-1 cursor-pointer rounded-xl px-2 text-[11.5px] font-bold uppercase tracking-[0.06em] transition-colors"
-                style={{ color: idx === active ? "#290912" : "#DFC3B8" }}
+                style={{ color: idx === active ? "#072219" : "#C4DAD0" }}
               >
                 {idx === active && (
                   <motion.span

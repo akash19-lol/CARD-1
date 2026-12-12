@@ -47,7 +47,7 @@ export function CalendarMenu({
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.22 }}
             className="glass-card absolute bottom-[calc(100%+8px)] left-1/2 z-20 flex w-[220px] -translate-x-1/2 flex-col overflow-hidden rounded-2xl text-[14px]"
-            style={{ background: "rgba(42, 10, 21, 0.92)" }}
+            style={{ background: "rgba(7, 34, 25, 0.94)" }}
           >
             <a
               role="menuitem"
@@ -97,14 +97,18 @@ export function EventsTimeline({ events }: { events: WeddingEvent[] }) {
                 <span className="font-display text-[25px] font-semibold leading-tight text-ink">
                   {ev.title}
                 </span>
-                {ev.hindi && (
-                  <span lang="hi" className="hindi gold text-[20px] leading-[1.35]">
-                    {ev.hindi}
+                {ev.urdu && (
+                  <span
+                    dir="rtl"
+                    lang="ur"
+                    className="urdu gold text-[21px] leading-[1.6]"
+                  >
+                    {ev.urdu}
                   </span>
                 )}
               </h3>
 
-              <p className="mt-1 text-[13.5px] font-semibold text-wine">
+              <p className="mt-1 text-[13.5px] font-semibold text-accent">
                 {ev.time}
               </p>
 

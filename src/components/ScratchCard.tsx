@@ -127,7 +127,7 @@ export function ScratchCard({
         style={{
           clipPath: `path("${ARCH_PATH}")`,
           background:
-            "linear-gradient(155deg, rgba(64,16,32,0.88), rgba(34,7,16,0.92))",
+            "linear-gradient(155deg, rgba(10,43,32,0.90), rgba(5,22,16,0.94))",
           backdropFilter: "blur(16px)",
           WebkitBackdropFilter: "blur(16px)",
         }}

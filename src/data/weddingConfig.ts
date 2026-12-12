@@ -5,7 +5,7 @@ export interface EventScheduleItem {
 
 export interface WeddingEvent {
   title: string;
-  hindi: string;
+  urdu: string;
   day: string;
   date: string;
   time: string;
@@ -34,135 +34,122 @@ export interface HostCard {
 
 export const weddingConfig = {
   // Couple details
-  groomName: "Ansh",
-  groomShortName: "Ansh",
-  groomInitial: "A",
-  groomParents: "S/o Smt. & Shri Sharma",
+  groomName: "Siddiq",
+  groomShortName: "Siddiq",
+  groomInitial: "S",
+  groomParents: "S/o Syed Family",
 
-  brideName: "Lby",
-  brideShortName: "Lby",
-  brideInitial: "L",
-  brideParents: "D/o Smt. & Shri Kapoor",
+  brideName: "Ariba",
+  brideShortName: "Ariba",
+  brideInitial: "A",
+  brideParents: "D/o Lari Family",
 
   // Occasion & Headline
-  occasion: "Wedding",
-  occasionLong: "Shubh Vivah",
-  inviters: "Sharma & Kapoor\nFamilies",
-  relationText: "of their beloved son",
-  hashtag: "#AnshWedsLby",
+  occasion: "Nikah",
+  occasionLong: "Nikah & Walima",
+  inviters: "Syed Family\n&\nLari Family",
+  relationText: "of their beloved",
+  hashtag: "#SIDDIQWEDSARIBA",
 
   // Primary countdown & scratch-to-reveal target
   countdownTargetISO: "2027-02-20T19:00:00+05:30",
-  scratchRevealEvent: "Shubh Vivah",
-  scratchRevealTitle: "Shubh Vivah",
+  scratchRevealEvent: "Nikah Ceremony",
+  scratchRevealTitle: "Nikah",
   countdownDateLabel: "Saturday, 20th February 2027",
   countdownTimeLabel: "07:00 PM Onwards",
 
-  // Sacred Sanskrit / Hindi Verses
+  // Sacred Islamic Verses
   openingVerse: {
-    sanskrit: "गृह्णामि ते सौभगत्वाय हस्तम्",
-    translation: "“I take your hand for lifelong happiness and companionship”",
-    reference: "Rigveda 10.85.36",
+    arabic: "وَخَلَقْنَاكُمْ أَزْوَاجًا",
+    translation: "“And We created you in pairs”",
+    reference: "Qur'an 78:8",
   },
   vowSection: {
-    leadIn: "taking.....",
-    hindi: "सात फेरे",
-    label: "Saat Phere",
+    leadIn: "saying.....",
+    urdu: "قبول ہے",
+    label: "Qubool Hai",
   },
-  ganeshInvocation: {
-    sanskrit: "ॐ श्री गणेशाय नमः",
-    translation: "With the divine blessings of Lord Ganesha",
+  bismillah: {
+    arabic: "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+    translation: "In the name of Allah, the Most Beneficent, the Most Merciful",
   },
-  countdownBlessing: "शुभ मंगलम",
+  countdownBlessing: "إِنْ شَاءَ ٱللَّٰهُ",
   closingVerse: {
-    sanskrit: "सखा सप्तपदा भव सखायौ सप्तपदा बभूव ।",
+    arabic:
+      "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا",
     translation:
-      "“With seven steps together we become lifelong friends; may our bond remain eternal and filled with joy”",
-    reference: "Saptapadi · Vivah Sanskar",
+      "“And of His signs is that He created for you, from yourselves, mates that you may find tranquility in them”",
+    reference: "Qur'an Ar-Rum 30:21",
   },
   footerBlessing: {
-    sanskrit: "मंगलम् भगवान् विष्णुः मंगलम् गरुडध्वजः",
-    translation: "May the Almighty bless you both with eternal joy and harmony",
-    closingWord: "Shubham",
+    arabic: "بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
+    translation: "May Allah bless you both and unite you in goodness",
+    closingWord: "Ameen",
   },
 
   // Letter & Blessings
   letter:
-    "By the grace of God and the blessings of our elders, we joyfully invite you to be part of our wedding celebrations. Your presence, love, and warm wishes would mean the world to us as we begin this sacred journey together.",
+    "By the grace of Allah, we joyfully invite you to be part of our celebrations. Your presence, prayers, and duas would mean the world to us as we begin this new journey together.",
   blessingsIntro:
-    "Your presence and blessings are the greatest gift we could ask for.",
+    "Your presence and duas are the greatest gift we could ask for.",
   blessings: [
     {
       title: "Your Presence",
-      text: "Your love, laughter, and warm wishes are gift enough for us.",
+      text: "Your love, laughter, and prayers are gift enough for us.",
     },
     {
-      title: "Your Blessings",
-      text: "Please bless us with your heartfelt prayers as we begin this sacred chapter together.",
+      title: "Your Duas",
+      text: "Please keep us in your prayers as we begin this new chapter, by the will of Allah.",
     },
   ] as BlessingItem[],
 
   // Events
   events: [
     {
-      title: "Haldi Ceremony",
-      hindi: "हल्दी",
-      day: "Thursday",
-      date: "18th February 2027",
-      time: "11:00 AM",
-      startISO: "2027-02-18T11:00:00+05:30",
-      durationHours: 3,
-      place: "At Our Residence",
-      address: "Civil Lines, New Delhi",
-      mapsLink: "",
-      mapEmbed: "Civil Lines, New Delhi",
-      enabled: true,
-    },
-    {
-      title: "Mehendi & Sangeet",
-      hindi: "मेहंदी व संगीत",
+      title: "Haldi & Mehendi",
+      urdu: "ہلدی و مہندی",
       day: "Friday",
       date: "19th February 2027",
       time: "05:00 PM Onwards",
       startISO: "2027-02-19T17:00:00+05:30",
-      durationHours: 5,
-      place: "The Heritage Courtyard",
-      address: "MG Road, New Delhi",
-      mapsLink: "https://www.google.com/maps/search/?api=1&query=New+Delhi",
-      mapEmbed: "lucknow, India",
+      durationHours: 4,
+      place: "At Our Residence",
+      address: "Civil Lines, Lucknow",
+      mapsLink: "",
+      mapEmbed: "Civil Lines, Lucknow",
       enabled: true,
     },
     {
-      title: "Shubh Vivah",
-      hindi: "शुभ विवाह",
+      title: "Nikah Ceremony",
+      urdu: "نکاح",
       day: "Saturday",
       date: "20th February 2027",
       time: "07:00 PM Onwards",
       startISO: "2027-02-20T19:00:00+05:30",
       durationHours: 5,
-      place: "Royal Palace Greens",
-      address: "NH-8, Aerocity, New Delhi",
-      mapsLink: "https://www.google.com/maps/search/?api=1&query=Aerocity+New+Delhi",
-      mapEmbed: "Aerocity, New Delhi",
+      place: "Royal Heritage Lawn",
+      address: "Gomti Nagar, Lucknow",
+      mapsLink: "https://www.google.com/maps/search/?api=1&query=Gomti+Nagar+Lucknow",
+      mapEmbed: "Gomti Nagar, Lucknow",
       schedule: [
-        { label: "Baraat Swagat", time: "07:00 PM" },
-        { label: "Varmala & Jaimala", time: "08:30 PM" },
-        { label: "Dinner & Pheras", time: "10:00 PM" },
+        { label: "Baraat Arrival", time: "07:00 PM" },
+        { label: "Nikah Khwani", time: "08:30 PM" },
+        { label: "Dinner & Rukhsati", time: "09:30 PM" },
       ],
       enabled: true,
     },
     {
-      title: "Reception",
-      hindi: "आशीर्वाद समारोह",
+      title: "Dawat-e-Walima",
+      urdu: "دعوتِ ولیمہ",
       day: "Sunday",
       date: "21st February 2027",
       time: "07:30 PM",
       startISO: "2027-02-21T19:30:00+05:30",
       durationHours: 4,
-      place: "Royal Palace Greens",
-      address: "NH-8, Aerocity, New Delhi",
-      mapsLink: "https://www.google.com/maps/search/?api=1&query=Aerocity+New+Delhi",
-      mapEmbed: "Aerocity, New Delhi",
+      place: "Grand Palace Banquet",
+      address: "Hazratganj, Lucknow",
+      mapsLink: "https://www.google.com/maps/search/?api=1&query=Hazratganj+Lucknow",
+      mapEmbed: "Hazratganj, Lucknow",
       enabled: true,
     },
   ] as WeddingEvent[],
@@ -171,15 +158,15 @@ export const weddingConfig = {
   hosts: [
     {
       familyLabel: "Groom's Family",
-      name: "Ansh",
-      parents: "S/o Smt. & Shri Sharma",
+      name: "Siddiq",
+      parents: "Syed Family",
       phone: "+919876543210",
       phoneDisplay: "+91 98765 43210",
     },
     {
       familyLabel: "Bride's Family",
-      name: "Lby",
-      parents: "D/o Smt. & Shri Kapoor",
+      name: "Ariba",
+      parents: "Lari Family",
       phone: "+919876543211",
       phoneDisplay: "+91 98765 43211",
     },
@@ -187,10 +174,11 @@ export const weddingConfig = {
 
   whatsappNumber: "+919876543210",
   primaryContactNumber: "+919876543210",
-  regardsLine1: "Sharma & Kapoor Families",
+  regardsLine1: "Syed Family & Lari Family",
   regardsLine2: "All Relatives & Friends",
   siteUrl: "",
   hasMusic: true,
-  // Put your MP3 in `public/song.mp3` and set "/song.mp3" here (or leave "" for built-in instrumental)
+  // Put any Nasheed / Duff / Instrumental MP3 in `public/song.mp3` and set "/song.mp3" here,
+  // or leave "" for the built-in Sufi Maqam Hijaz Oud & Nay instrumental
   musicFile: "",
 };

@@ -1,8 +1,8 @@
 import { weddingConfig } from "../data/weddingConfig";
 
 // Plays `weddingConfig.musicFile` (e.g. "/song.mp3" in public/) if set,
-// otherwise plays a gentle synthesized Indian classical wedding chime (Raag Bhupali).
-class WeddingAudioPlayer {
+// otherwise plays a soulful Sufi / Maqam Hijaz Oud & Nay ambient Muslim wedding melody.
+class MuslimWeddingAudioPlayer {
   private audioEl: HTMLAudioElement | null = null;
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
@@ -11,10 +11,10 @@ class WeddingAudioPlayer {
   private isPlaying = false;
   private step = 0;
 
-  // Raag Bhupali pentatonic frequencies (C4 major pentatonic)
+  // Maqam Hijaz on D4 (D4, Eb4, F#4, G4, A4, Bb4, C5, D5) — classic Arabic/Sufi wedding scale
   private melody = [
-    261.63, 329.63, 392.0, 440.0, 523.25, 440.0, 392.0, 329.63,
-    293.66, 392.0, 440.0, 523.25, 587.33, 523.25, 440.0, 392.0,
+    293.66, 311.13, 369.99, 392.0, 440.0, 392.0, 369.99, 311.13,
+    293.66, 369.99, 440.0, 466.16, 440.0, 392.0, 369.99, 293.66,
   ];
 
   private fadeInElement(el: HTMLAudioElement) {
@@ -46,14 +46,14 @@ class WeddingAudioPlayer {
         this.isPlaying = true;
         return true;
       } catch {
-        // Fallback to built-in instrumental if custom file fails or is missing
+        // Fallback to built-in Maqam Hijaz instrumental if custom file fails or is missing
       }
     }
 
-    return this.playSynth();
+    return this.playSufiHijazSynth();
   }
 
-  private async playSynth(): Promise<boolean> {
+  private async playSufiHijazSynth(): Promise<boolean> {
     try {
       if (!this.ctx) {
         const AudioCtx =
@@ -69,11 +69,12 @@ class WeddingAudioPlayer {
       const ctx = this.ctx;
       const master = ctx.createGain();
       master.gain.setValueAtTime(0.0001, ctx.currentTime);
-      master.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime + 2.0);
+      master.gain.exponentialRampToValueAtTime(0.24, ctx.currentTime + 2.0);
       master.connect(ctx.destination);
       this.masterGain = master;
 
-      const droneFreqs = [130.81, 196.0, 261.63];
+      // Warm Sufi drone (D3 = 146.83 Hz, A3 = 220.00 Hz)
+      const droneFreqs = [146.83, 220.0];
       this.droneOscs = droneFreqs.map((freq, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -81,7 +82,7 @@ class WeddingAudioPlayer {
         osc.type = idx === 0 ? "triangle" : "sine";
         osc.frequency.value = freq;
         filter.type = "lowpass";
-        filter.frequency.value = 500;
+        filter.frequency.value = 420;
         gain.gain.value = idx === 0 ? 0.14 : 0.08;
         osc.connect(filter);
         filter.connect(gain);
@@ -91,10 +92,10 @@ class WeddingAudioPlayer {
       });
 
       this.isPlaying = true;
-      this.triggerNote();
+      this.triggerOudNote();
       this.intervalId = window.setInterval(() => {
-        if (this.isPlaying) this.triggerNote();
-      }, 1350);
+        if (this.isPlaying) this.triggerOudNote();
+      }, 1150);
 
       return true;
     } catch {
@@ -102,39 +103,63 @@ class WeddingAudioPlayer {
     }
   }
 
-  private triggerNote() {
+  private triggerOudNote() {
     if (!this.ctx || !this.masterGain) return;
     const ctx = this.ctx;
     const now = ctx.currentTime;
     const freq = this.melody[this.step % this.melody.length];
+    const isPhraseEnd = this.step % 4 === 3;
     this.step++;
 
+    // Plucked Oud-like warm body + soft octave shimmer
     const osc = ctx.createOscillator();
-    const harm = ctx.createOscillator();
+    const sub = ctx.createOscillator();
+    const filter = ctx.createBiquadFilter();
     const env = ctx.createGain();
 
-    osc.type = "sine";
+    osc.type = "triangle";
     osc.frequency.setValueAtTime(freq, now);
 
-    harm.type = "triangle";
-    harm.frequency.setValueAtTime(freq * 2, now);
+    sub.type = "sine";
+    sub.frequency.setValueAtTime(freq * 0.5, now);
 
-    const harmGain = ctx.createGain();
-    harmGain.gain.setValueAtTime(0.08, now);
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(1600, now);
+    filter.frequency.exponentialRampToValueAtTime(480, now + 1.8);
+
+    const subGain = ctx.createGain();
+    subGain.gain.setValueAtTime(0.35, now);
 
     env.gain.setValueAtTime(0.0001, now);
-    env.gain.linearRampToValueAtTime(0.18, now + 0.06);
-    env.gain.exponentialRampToValueAtTime(0.0005, now + 2.4);
+    env.gain.linearRampToValueAtTime(0.22, now + 0.025);
+    env.gain.exponentialRampToValueAtTime(0.0006, now + (isPhraseEnd ? 2.6 : 1.7));
 
-    osc.connect(env);
-    harm.connect(harmGain);
-    harmGain.connect(env);
+    osc.connect(filter);
+    sub.connect(subGain);
+    subGain.connect(filter);
+    filter.connect(env);
     env.connect(this.masterGain);
 
     osc.start(now);
-    harm.start(now);
-    osc.stop(now + 2.5);
-    harm.stop(now + 2.5);
+    sub.start(now);
+    osc.stop(now + 2.7);
+    sub.stop(now + 2.7);
+
+    // Subtle soft Duff frame-drum pulse on beat 1 & 3
+    if (this.step % 2 === 1) {
+      const drumOsc = ctx.createOscillator();
+      const drumEnv = ctx.createGain();
+      drumOsc.type = "sine";
+      drumOsc.frequency.setValueAtTime(98, now);
+      drumOsc.frequency.exponentialRampToValueAtTime(52, now + 0.18);
+      drumEnv.gain.setValueAtTime(0.001, now);
+      drumEnv.gain.linearRampToValueAtTime(0.11, now + 0.015);
+      drumEnv.gain.exponentialRampToValueAtTime(0.0005, now + 0.25);
+      drumOsc.connect(drumEnv);
+      drumEnv.connect(this.masterGain);
+      drumOsc.start(now);
+      drumOsc.stop(now + 0.26);
+    }
   }
 
   pause() {
@@ -170,4 +195,4 @@ class WeddingAudioPlayer {
   }
 }
 
-export const weddingAudio = new WeddingAudioPlayer();
+export const weddingAudio = new MuslimWeddingAudioPlayer();

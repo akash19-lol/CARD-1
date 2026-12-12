@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 const DOCK_ITEMS = [
-  { id: "invitation", label: "Invite", matchIds: ["verse", "saatphere", "invitation", "scratch", "countdown", "dear"] },
+  { id: "invitation", label: "Invite", matchIds: ["verse", "qubool", "invitation", "scratch", "countdown", "dear"] },
   { id: "events", label: "Events", matchIds: ["events"] },
   { id: "venues", label: "Venues", matchIds: ["venues", "blessing", "blessings"] },
   { id: "rsvp", label: "RSVP", matchIds: ["hosts", "rsvp", "footer"] },
@@ -49,7 +49,7 @@ export function MobileGlassDock({
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4, duration: 0.6 }}
         className="glass-pill pointer-events-auto flex w-full items-center justify-between gap-1 rounded-full p-1.5"
-        style={{ background: "rgba(38, 9, 19, 0.72)" }}
+        style={{ background: "rgba(5, 25, 18, 0.78)" }}
       >
         <div className="flex flex-1 items-center gap-1">
           {DOCK_ITEMS.map((item) => {
@@ -64,7 +64,7 @@ export function MobileGlassDock({
                     ?.scrollIntoView({ behavior: "smooth" })
                 }
                 className="relative flex min-h-[40px] flex-1 cursor-pointer items-center justify-center rounded-full px-2 text-[11.5px] font-bold uppercase tracking-[0.06em] transition-colors"
-                style={{ color: isActive ? "#290912" : "#F3DFD6" }}
+                style={{ color: isActive ? "#072219" : "#D6EAE0" }}
               >
                 {isActive && (
                   <motion.span
@@ -125,7 +125,7 @@ export function Toast({ message }: { message: string | null }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             className="glass-pill absolute bottom-24 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-5 py-2.5 text-[14px] font-semibold text-ink"
-            style={{ background: "rgba(42, 10, 21, 0.9)" }}
+            style={{ background: "rgba(6, 28, 21, 0.92)" }}
           >
             {message}
           </motion.div>

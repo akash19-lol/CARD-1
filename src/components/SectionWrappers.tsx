@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { MandalaWatermark } from "./Decorations";
+import { IslamicStarWatermark } from "./Decorations";
 
 export const OpenedContext = createContext(false);
 
@@ -66,11 +66,11 @@ export function FrameSection({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'url("/images/couple-velvet.webp") center bottom / cover no-repeat',
+              'url("/images/couple-muslim.webp") center bottom / cover no-repeat',
           }}
         />
       ) : (
-        <MandalaWatermark />
+        <IslamicStarWatermark />
       )}
       {overlay}
       <motion.div
@@ -106,7 +106,7 @@ export function PaperSection({
       aria-label={label}
       className="paper-section"
     >
-      <MandalaWatermark />
+      <IslamicStarWatermark />
       <motion.div
         className="relative z-10 flex flex-col items-center text-center"
         variants={staggerContainer}

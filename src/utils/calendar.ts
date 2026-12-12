@@ -56,7 +56,7 @@ export function downloadICS(ev: WeddingEvent): void {
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:${start.getTime()}-${ev.title.replace(/\W+/g, "-").toLowerCase()}@ansh-weds-lby`,
+    `UID:${start.getTime()}-${ev.title.replace(/\W+/g, "-").toLowerCase()}@siddiq-weds-ariba`,
     `DTSTAMP:${toICSDate(new Date())}`,
     `DTSTART:${toICSDate(start)}`,
     `DTEND:${toICSDate(end)}`,
@@ -93,9 +93,9 @@ export function getMapsUrl(ev: WeddingEvent): string | null {
 
 export function getWhatsAppRsvpUrl(guestName: string, isFamily = false): string {
   const greeting = guestName
-    ? `Namaste! This is ${guestName}. `
-    : "Namaste! ";
-  const body = `${greeting}With warm wishes, ${isFamily ? "we" : "I"} will be delighted to attend the ${weddingConfig.occasion} of ${coupleShort}. Shubh Vivah! 🙏`;
+    ? `Assalamu Alaikum! This is ${guestName}. `
+    : "Assalamu Alaikum! ";
+  const body = `${greeting}InshaAllah ${isFamily ? "we" : "I"} will attend the ${weddingConfig.occasionLong} of ${coupleShort}. Mubarak ho! 🤲`;
   const digits = weddingConfig.whatsappNumber.replace(/\D/g, "");
   return `https://wa.me/${digits}?text=${encodeURIComponent(body)}`;
 }
