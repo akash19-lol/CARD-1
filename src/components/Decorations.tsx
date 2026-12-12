@@ -70,9 +70,9 @@ function ChampagneGoldDefs({ id }: { id: string }) {
   return (
     <defs>
       <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#FCE6B4" />
-        <stop offset="50%" stopColor="#D8A45C" />
-        <stop offset="100%" stopColor="#F7DC9F" />
+        <stop offset="0%" stopColor="#8B642F" />
+        <stop offset="50%" stopColor="#B88B4A" />
+        <stop offset="100%" stopColor="#744F21" />
       </linearGradient>
     </defs>
   );
@@ -125,7 +125,7 @@ export function RingsIcon({ size = 56 }: { size?: number }) {
       <circle cx="44" cy="44" r="19" stroke="url(#ring-champagne)" strokeWidth="2.6" />
       <path
         d="M59.56 54.9 A19 19 0 0 1 50.5 61.85"
-        stroke="#0A2B20"
+        stroke="#FBF8F3"
         strokeWidth="5"
       />
       <path
@@ -150,9 +150,9 @@ export function IslamicStarWatermark() {
     <svg
       aria-hidden="true"
       viewBox="0 0 200 200"
-      className="pointer-events-none absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 opacity-[0.08]"
+      className="pointer-events-none absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 opacity-[0.14]"
       fill="none"
-      stroke="#F7DC9F"
+      stroke="#B88B4A"
       strokeWidth="0.65"
     >
       <circle cx="100" cy="100" r="92" strokeDasharray="3 3" />

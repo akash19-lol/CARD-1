@@ -286,11 +286,11 @@ export default function App() {
                 </p>
               </div>
               <span
-                className="absolute left-1/2 top-0 z-10 flex h-[48px] w-[48px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[rgba(255,248,225,0.75)]"
+                className="absolute left-1/2 top-0 z-10 flex h-[48px] w-[48px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/90"
                 style={{
                   background:
-                    "linear-gradient(135deg, #f8dea3 0%, #d8a45c 52%, #f1cb82 100%)",
-                  boxShadow: "0 8px 20px -6px rgba(216, 164, 92, 0.55)",
+                    "linear-gradient(135deg, #d7b26d 0%, #edd399 48%, #b88b4a 100%)",
+                  boxShadow: "0 8px 20px -6px rgba(184, 139, 74, 0.45)",
                 }}
                 aria-hidden="true"
               >
@@ -299,7 +299,7 @@ export default function App() {
                   height="21"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#072219"
+                  stroke="#3A2614"
                   strokeWidth="1.7"
                 >
                   <rect x="3" y="5.5" width="18" height="13" rx="2" />

@@ -66,7 +66,7 @@ export function FrameSection({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'url("/images/couple-muslim.webp") center bottom / cover no-repeat',
+              'url("/images/couple-muslim-white.webp") center bottom / cover no-repeat',
           }}
         />
       ) : (

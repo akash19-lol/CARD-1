@@ -60,7 +60,7 @@ export function EnvelopeOverlay({
       className="fixed inset-y-0 left-1/2 z-50 w-full max-w-[430px] -translate-x-1/2 cursor-pointer select-none overflow-hidden outline-none"
       style={{
         containerType: "size",
-        background: "linear-gradient(180deg, #072219 0%, #03120d 100%)",
+        background: "linear-gradient(180deg, #ffffff 0%, #f5efe6 100%)",
       }}
     >
       {/* Golden inner light bloom */}
@@ -69,7 +69,7 @@ export function EnvelopeOverlay({
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 65% 58% at 50% 48%, rgba(255,232,185,0.92), rgba(216,164,92,0.45) 48%, rgba(216,164,92,0) 78%)",
+            "radial-gradient(ellipse 65% 58% at 50% 48%, rgba(255,244,214,0.95), rgba(216,178,118,0.45) 48%, rgba(216,178,118,0) 78%)",
         }}
         initial={{ opacity: 0 }}
         animate={opening ? { opacity: [0, 1, 1, 0] } : { opacity: 0 }}
@@ -90,7 +90,7 @@ export function EnvelopeOverlay({
           className="absolute inset-y-0 right-0 w-10"
           style={{
             background:
-              "linear-gradient(90deg, rgba(2,10,7,0), rgba(2,10,7,0.45))",
+              "linear-gradient(90deg, rgba(107,79,58,0), rgba(107,79,58,0.2))",
           }}
           initial={{ opacity: 0 }}
           animate={{ opacity: opening ? 1 : 0 }}
@@ -112,7 +112,7 @@ export function EnvelopeOverlay({
           className="absolute inset-y-0 left-0 w-10"
           style={{
             background:
-              "linear-gradient(270deg, rgba(2,10,7,0), rgba(2,10,7,0.45))",
+              "linear-gradient(270deg, rgba(107,79,58,0), rgba(107,79,58,0.2))",
           }}
           initial={{ opacity: 0 }}
           animate={{ opacity: opening ? 1 : 0 }}
@@ -120,13 +120,13 @@ export function EnvelopeOverlay({
         />
       </motion.div>
 
-      {/* Center Wax Seal aligned to envelope bow */}
+      {/* Center Wax Seal aligned to white lace envelope bow */}
       <div style={doorImageStyle("50%")} className="pointer-events-none">
         <motion.div
           className="absolute"
           style={{
             left: "50%",
-            top: "50%",
+            top: "49.4%",
             width: "21%",
             aspectRatio: "1",
             translate: "-50% -50%",
@@ -150,7 +150,7 @@ export function EnvelopeOverlay({
               className="absolute inset-y-[-20%] w-1/2"
               style={{
                 background:
-                  "linear-gradient(105deg, rgba(255,255,255,0), rgba(255,248,220,0.85), rgba(255,255,255,0))",
+                  "linear-gradient(105deg, rgba(255,255,255,0), rgba(255,250,232,0.88), rgba(255,255,255,0))",
                 mixBlendMode: "screen",
               }}
               initial={{ x: "-120%" }}
@@ -161,7 +161,7 @@ export function EnvelopeOverlay({
         </motion.div>
       </div>
 
-      {/* Overlap-proof Flex Column Overlay for Any Phone Screen */}
+      {/* Overlap-proof Flex Column Overlay */}
       <AnimatePresence>
         {!opening && (
           <motion.div
@@ -172,7 +172,6 @@ export function EnvelopeOverlay({
             transition={{ duration: 1.0, delay: 0.2 }}
             className="pointer-events-none relative z-10 flex h-full w-full flex-col items-center justify-between px-5 pt-[max(18px,env(safe-area-inset-top))] pb-[max(20px,env(safe-area-inset-bottom))]"
           >
-            {/* Top Frosted Header (kept compact above the seal) */}
             <div className="flex w-full flex-col items-center gap-2">
               <div className="glass-pill flex flex-col items-center rounded-full px-5 py-1.5 text-center">
                 {guest && (
@@ -202,7 +201,6 @@ export function EnvelopeOverlay({
               </div>
             </div>
 
-            {/* Bottom Tap Pill */}
             <div className="glass-pill rounded-full px-7 py-2.5">
               <p className="hint text-[11.5px] font-bold uppercase tracking-[0.26em] text-deco">
                 Tap to open

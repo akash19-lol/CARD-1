@@ -49,7 +49,7 @@ export function MobileGlassDock({
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4, duration: 0.6 }}
         className="glass-pill pointer-events-auto flex w-full items-center justify-between gap-1 rounded-full p-1.5"
-        style={{ background: "rgba(5, 25, 18, 0.78)" }}
+        style={{ background: "rgba(255, 253, 250, 0.85)" }}
       >
         <div className="flex flex-1 items-center gap-1">
           {DOCK_ITEMS.map((item) => {
@@ -64,7 +64,7 @@ export function MobileGlassDock({
                     ?.scrollIntoView({ behavior: "smooth" })
                 }
                 className="relative flex min-h-[40px] flex-1 cursor-pointer items-center justify-center rounded-full px-2 text-[11.5px] font-bold uppercase tracking-[0.06em] transition-colors"
-                style={{ color: isActive ? "#072219" : "#D6EAE0" }}
+                style={{ color: isActive ? "#3A2614" : "#755B48" }}
               >
                 {isActive && (
                   <motion.span
@@ -72,8 +72,8 @@ export function MobileGlassDock({
                     className="absolute inset-0 rounded-full"
                     style={{
                       background:
-                        "linear-gradient(135deg, #f8dea3 0%, #d8a45c 52%, #f1cb82 100%)",
-                      boxShadow: "0 4px 14px -4px rgba(216, 164, 92, 0.55)",
+                        "linear-gradient(135deg, #d7b26d 0%, #edd399 48%, #b88b4a 100%)",
+                      boxShadow: "0 4px 14px -4px rgba(184, 139, 74, 0.48)",
                     }}
                     transition={{ type: "spring", stiffness: 320, damping: 28 }}
                   />
@@ -90,7 +90,7 @@ export function MobileGlassDock({
             onClick={onToggleMusic}
             aria-label={playing ? "Pause music" : "Play music"}
             aria-pressed={playing}
-            className="flex h-[40px] w-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-[rgba(247,220,159,0.32)] bg-white/10 active:scale-95"
+            className="flex h-[40px] w-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-[rgba(184,139,74,0.38)] bg-white/75 active:scale-95"
           >
             <span
               className={`eq flex h-[15px] items-end gap-[2.5px] ${

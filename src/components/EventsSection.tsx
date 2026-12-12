@@ -47,23 +47,23 @@ export function CalendarMenu({
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.22 }}
             className="glass-card absolute bottom-[calc(100%+8px)] left-1/2 z-20 flex w-[220px] -translate-x-1/2 flex-col overflow-hidden rounded-2xl text-[14px]"
-            style={{ background: "rgba(7, 34, 25, 0.94)" }}
+            style={{ background: "rgba(255, 253, 249, 0.96)" }}
           >
             <a
               role="menuitem"
               href={getGoogleCalendarUrl(ev)}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-3.5 text-center font-semibold text-ink active:bg-white/10"
+              className="px-4 py-3.5 text-center font-semibold text-ink active:bg-black/5"
               onClick={() => setOpen(false)}
             >
               Google Calendar
             </a>
-            <div className="mx-4 h-px bg-[rgba(247,220,159,0.2)]" />
+            <div className="mx-4 h-px bg-[rgba(184,139,74,0.22)]" />
             <button
               role="menuitem"
               type="button"
-              className="px-4 py-3.5 text-center font-semibold text-ink active:bg-white/10"
+              className="px-4 py-3.5 text-center font-semibold text-ink active:bg-black/5"
               onClick={() => {
                 downloadICS(ev);
                 setOpen(false);
