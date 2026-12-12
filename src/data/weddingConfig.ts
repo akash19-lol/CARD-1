@@ -45,18 +45,18 @@ export const weddingConfig = {
   brideParents: "D/o Kaneez Fatima",
 
   // Occasion & Headline
-  occasion: "Nikah",
-  occasionLong: "Nikah & Walima",
+  occasion: "Walima",
+  occasionLong: "Dawat-e-Walima",
   inviters: "Syed Family\n&\nLari Family",
-  relationText: "of their beloved",
+  relationText: "of their beloved son",
   hashtag: "#SIDDIQWEDSARIBA",
 
   // Primary countdown & scratch-to-reveal target
-  countdownTargetISO: "2027-02-20T19:00:00+05:30",
-  scratchRevealEvent: "Nikah Ceremony",
-  scratchRevealTitle: "Nikah",
-  countdownDateLabel: "Saturday, 20th February 2027",
-  countdownTimeLabel: "07:00 PM Onwards",
+  countdownTargetISO: "2027-01-02T20:00:00+05:30",
+  scratchRevealEvent: "Dawat-e-Walima",
+  scratchRevealTitle: "Dawat-e-Walima",
+  countdownDateLabel: "Saturday, 02nd January 2027",
+  countdownTimeLabel: "08:00 PM",
 
   // Sacred Islamic Verses
   openingVerse: {
@@ -117,7 +117,7 @@ export const weddingConfig = {
       address: "Civil Lines, Lucknow",
       mapsLink: "",
       mapEmbed: "Civil Lines, Lucknow",
-      enabled: true,
+      enabled: false,
     },
     {
       title: "Nikah Ceremony",
@@ -136,20 +136,22 @@ export const weddingConfig = {
         { label: "Nikah Khwani", time: "08:30 PM" },
         { label: "Dinner & Rukhsati", time: "09:30 PM" },
       ],
-      enabled: true,
+      enabled: false,
     },
     {
       title: "Dawat-e-Walima",
       urdu: "دعوتِ ولیمہ",
-      day: "Sunday",
-      date: "21st February 2027",
-      time: "07:30 PM",
-      startISO: "2027-02-21T19:30:00+05:30",
+      day: "Saturday",
+      date: "02nd January 2027",
+      time: "08:00 PM",
+      startISO: "2027-01-02T20:00:00+05:30",
       durationHours: 4,
-      place: "Grand Palace Banquet",
-      address: "Hazratganj, Lucknow",
-      mapsLink: "https://www.google.com/maps/search/?api=1&query=Hazratganj+Lucknow",
-      mapEmbed: "Hazratganj, Lucknow",
+      place: "The Crystal Palace Convention Centre",
+      address: "Thanisandra Main Road, Bengaluru",
+      mapsLink:
+        "https://www.google.com/maps/search/?api=1&query=The+Crystal+Palace+Convention+Centre+Thanisandra+Main+Road+Bengaluru",
+      mapEmbed:
+        "The Crystal Palace Convention Centre, Thanisandra Main Road, Bengaluru",
       enabled: true,
     },
   ] as WeddingEvent[],
