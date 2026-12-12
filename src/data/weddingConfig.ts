@@ -180,7 +180,6 @@ export const weddingConfig = {
   regardsLine2: "All Relatives & Friends",
   siteUrl: "",
   hasMusic: true,
-  // Put any Nasheed / Duff / Instrumental MP3 in `public/song.mp3` and set "/song.mp3" here,
-  // or leave "" for the built-in Sufi Maqam Hijaz Oud & Nay instrumental
-  musicFile: "",
+  // Custom wedding audio file in `public/song.mp3`
+  musicFile: "/song.mp3",
 };
