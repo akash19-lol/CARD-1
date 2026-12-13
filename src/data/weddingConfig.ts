@@ -42,7 +42,7 @@ export const weddingConfig = {
   brideName: "Ariba Fatma",
   brideShortName: "Ariba",
   brideInitial: "A",
-  brideParents: "D/o Kaneez Fatima",
+  brideParents: "D/o Late Meraj Alam Lari\n& Kaneez Fatima",
 
   // Occasion & Headline
   occasion: "Walima",
@@ -168,7 +168,7 @@ export const weddingConfig = {
     {
       familyLabel: "Bride's Family",
       name: "Ariba Fatma",
-      parents: "D/o Kaneez Fatima",
+      parents: "D/o Late Meraj Alam Lari\n& Kaneez Fatima",
       phone: "+919876543211",
       phoneDisplay: "+91 98765 43211",
     },

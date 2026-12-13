@@ -161,19 +161,19 @@ export default function App() {
             overlay={<PetalOverlay />}
           >
             <RevealBlock className="w-full">
-              <div className="glass-card px-5 py-6">
+              <div className="glass-card px-4 py-5">
                 <SacredText
                   text={weddingConfig.bismillah.arabic}
                   lang="ar"
-                  className="arabic text-[24px] leading-[1.6]"
+                  className="arabic text-[22px] leading-[1.55]"
                 />
-                <p className="font-display text-[13.5px] italic text-ink-soft">
+                <p className="font-display text-[13px] italic text-ink-soft">
                   {weddingConfig.bismillah.translation}
                 </p>
-                <p className="mt-3 whitespace-pre-line text-[16px] font-bold leading-snug text-deco">
+                <p className="mt-2.5 whitespace-pre-line text-[15px] font-bold leading-snug text-deco">
                   {weddingConfig.inviters}
                 </p>
-                <p className="mt-2 text-[14px] leading-relaxed text-ink">
+                <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink">
                   Request the pleasure of your gracious presence on the
                   auspicious occasion of the{" "}
                   <span className="font-semibold text-deco">
@@ -182,24 +182,24 @@ export default function App() {
                   {weddingConfig.relationText}
                 </p>
 
-                <div className="mt-3">
-                  <p className="font-script gold shimmer text-[38px] leading-[1.15]">
+                <div className="mt-2.5">
+                  <p className="font-script gold shimmer text-[35px] leading-[1.12]">
                     {weddingConfig.groomName}
                   </p>
-                  <p className="whitespace-pre-line text-[12.5px] font-medium text-ink-soft">
+                  <p className="whitespace-pre-line text-[12px] font-medium leading-snug text-ink-soft">
                     {weddingConfig.groomParents}
                   </p>
                 </div>
 
-                <div className="my-1.5 flex justify-center">
-                  <RingsIcon size={50} />
+                <div className="my-1 flex justify-center">
+                  <RingsIcon size={44} />
                 </div>
 
                 <div>
-                  <p className="font-script gold shimmer text-[38px] leading-[1.15]">
+                  <p className="font-script gold shimmer text-[35px] leading-[1.12]">
                     {weddingConfig.brideName}
                   </p>
-                  <p className="whitespace-pre-line text-[12.5px] font-medium text-ink-soft">
+                  <p className="whitespace-pre-line text-[12px] font-medium leading-snug text-ink-soft">
                     {weddingConfig.brideParents}
                   </p>
                 </div>
